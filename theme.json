@@ -1,0 +1,39 @@
+{
+    "_meta":  {
+                  "name":  "DeepSeek 鲸鱼娘 4K 动态主题库",
+                  "desc":  "以 DeepSeek 蓝鲸女仆（参考 dsh-pet 设定）打造的 4K 动态 Fndesk 飞牛主题合集，涵盖深海星穹、赛博终端、治愈日常三套风格",
+                  "from":  "4KAForever11"
+              },
+    "themes":  [
+                   {
+                       "ID":  1,
+                       "标题":  "DeepSeek 鲸鱼娘 - 深海星穹",
+                       "t0":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/deepsea-starlight/thumbnail.webp",
+                       "t1":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/deepsea-starlight/loginLogo.png",
+                       "t2":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/deepsea-starlight/loginBg.mp4",
+                       "t3":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/deepsea-starlight/deviceLogo.png",
+                       "t4":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/deepsea-starlight/wallpaper.mp4",
+                       "t5":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/deepsea-starlight/favicon.png"
+                   },
+                   {
+                       "ID":  2,
+                       "标题":  "DeepSeek 鲸鱼娘 - 赛博终端",
+                       "t0":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cyber-terminal/thumbnail.webp",
+                       "t1":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cyber-terminal/loginLogo.png",
+                       "t2":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cyber-terminal/loginBg.mp4",
+                       "t3":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cyber-terminal/deviceLogo.png",
+                       "t4":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cyber-terminal/wallpaper.mp4",
+                       "t5":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cyber-terminal/favicon.png"
+                   },
+                   {
+                       "ID":  3,
+                       "标题":  "DeepSeek 鲸鱼娘 - 治愈日常",
+                       "t0":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cozy-afternoon/thumbnail.webp",
+                       "t1":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cozy-afternoon/loginLogo.png",
+                       "t2":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cozy-afternoon/loginBg.mp4",
+                       "t3":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cozy-afternoon/deviceLogo.png",
+                       "t4":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cozy-afternoon/wallpaper.mp4",
+                       "t5":  "https://4KAForever11.github.io/deepseek-whale-fntheme/themes/cozy-afternoon/favicon.png"
+                   }
+               ]
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek 鲸鱼娘 · Fndesk 4K 主题库预览</title>
+<link id="dynFavicon" rel="icon" type="image/png" href="themes/deepsea-starlight/favicon.png">
+<style>
+  :root {
+    --bg: #070d1b;
+    --panel: rgba(13, 24, 48, 0.82);
+    --border: rgba(112, 200, 255, 0.22);
+    --text: #eaf3ff;
+    --muted: #93aed2;
+    --accent: #4ecbff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(circle at 20% 0%, #102552 0%, #070d1b 60%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px 22px; backdrop-filter: blur(14px);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 48px; height: 48px; border-radius: 12px; }
+  .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+  .brand p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .mode-tabs { display: flex; gap: 8px; }
+  .tab-btn {
+    background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--accent); }
+  .tab-btn.active { background: linear-gradient(135deg, #2575fc, #36c5ff); color: #041022; border-color: transparent; }
+
+  .theme-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .theme-strip { grid-template-columns: 1fr; } }
+  .theme-card {
+    background: var(--panel); border: 2px solid var(--border); border-radius: 16px;
+    padding: 12px; cursor: pointer; transition: all 0.22s; display: flex; gap: 12px; align-items: center;
+  }
+  .theme-card:hover { transform: translateY(-2px); border-color: rgba(78, 203, 255, 0.55); }
+  .theme-card.active { border-color: var(--accent); box-shadow: 0 0 24px rgba(78, 203, 255, 0.22); }
+  .theme-card img.thumb { width: 128px; height: 72px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+  .theme-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .theme-card span { font-size: 12px; color: var(--muted); display: block; }
+  .badge-pill {
+    display: inline-block; margin-top: 6px; font-size: 11px; padding: 2px 8px;
+    border-radius: 999px; background: rgba(78, 203, 255, 0.16); color: #9ce6ff;
+  }
+
+  .stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--border); background: #040914; box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+  }
+  .stage video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+
+  /* Mock fnOS Login Overlay */
+  .overlay-login {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .login-box {
+    width: 340px; max-width: 90%; background: rgba(10, 20, 42, 0.58);
+    backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px; padding: 28px 26px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  }
+  .login-box img.login-logo { max-width: 240px; max-height: 110px; object-fit: contain; }
+  .mock-input {
+    width: 100%; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18); padding: 0 12px; color: rgba(255,255,255,0.85);
+    display: flex; align-items: center; font-size: 13px;
+  }
+  .mock-btn {
+    width: 100%; height: 40px; border-radius: 10px; border: none;
+    background: linear-gradient(135deg, #2b7cff, #38c9ff); color: #041022;
+    font-weight: 700; font-size: 14px; cursor: default;
+  }
+
+  /* Mock fnOS Desktop Overlay */
+  .overlay-desktop {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 18px 22px;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10, 20, 42, 0.45); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 6px 14px;
+  }
+  .top-left { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+  .top-left img { width: 32px; height: 32px; object-fit: contain; }
+  .desk-icons {
+    display: grid; grid-template-columns: repeat(2, 76px); gap: 16px 10px; align-content: start;
+    padding: 16px 4px; flex: 1;
+  }
+  .d-icon { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; text-shadow: 0 2px 6px rgba(0,0,0,0.85); }
+  .d-icon .sq {
+    width: 48px; height: 48px; border-radius: 13px; background: rgba(18, 36, 74, 0.65);
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.22);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .dock {
+    align-self: center; display: flex; align-items: center; gap: 12px;
+    background: rgba(10, 20, 42, 0.52); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 8px 16px;
+  }
+  .dock img { width: 36px; height: 36px; object-fit: contain; }
+  .dock .dot { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,0.16); }
+
+  /* Assets Grid */
+  .assets-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+  }
+  .asset-item {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .asset-item .box {
+    height: 112px; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    background-image: linear-gradient(45deg, #162238 25%, transparent 25%), linear-gradient(-45deg, #162238 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #162238 75%), linear-gradient(-45deg, transparent 75%, #162238 75%);
+    background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; background-color: #0d1628;
+  }
+  .asset-item img, .asset-item video { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .asset-item strong { font-size: 13px; color: #9ce6ff; }
+  .asset-item small { font-size: 11px; color: var(--muted); word-break: break-all; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img id="headerLogo" src="themes/deepsea-starlight/deviceLogo.png" alt="Whale Girl Logo">
+      <div>
+        <h1>DeepSeek 鲸鱼娘 · Fndesk 4K 动态主题库</h1>
+        <p>本地实时预览 · 3840×2160 H.264 无缝循环动态背景 · 符合 IMGZCQ/FnTheme 规范</p>
+      </div>
+    </div>
+    <div class="mode-tabs">
+      <button class="tab-btn active" data-mode="desktop">飞牛桌面预览 (t3 + t4)</button>
+      <button class="tab-btn" data-mode="login">登录页预览 (t1 + t2)</button>
+      <button class="tab-btn" data-mode="clean">纯净 4K 画面</button>
+    </div>
+  </header>
+
+  <div class="theme-strip" id="themeStrip"></div>
+
+  <div class="stage">
+    <video id="stageVideo" autoplay loop muted playsinline></video>
+
+    <div class="overlay-desktop" id="overlayDesktop">
+      <div class="top-bar">
+        <div class="top-left">
+          <img id="deskDeviceLogo" src="" alt="t3">
+          <span id="deskTitle">fnOS · DeepSeek 鲸鱼娘</span>
+        </div>
+        <div style="font-size:12px;color:#cfe7ff;">4K 30fps · H.264 Seamless Loop</div>
+      </div>
+      <div class="desk-icons">
+        <div class="d-icon"><div class="sq">📁</div><span>文件管理</span></div>
+        <div class="d-icon"><div class="sq">🐳</div><span>Docker</span></div>
+        <div class="d-icon"><div class="sq">🎬</div><span>飞牛影视</span></div>
+        <div class="d-icon"><div class="sq">🎨</div><span>Fndesk</span></div>
+        <div class="d-icon"><div class="sq">⚙️</div><span>系统设置</span></div>
+        <div class="d-icon"><div class="sq">💾</div><span>存储空间</span></div>
+      </div>
+      <div class="dock">
+        <img id="dockLogo" src="" alt="t3">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+
+    <div class="overlay-login hidden" id="overlayLogin">
+      <div class="login-box">
+        <img class="login-logo" id="loginLogoImg" src="" alt="t1">
+        <div class="mock-input">admin</div>
+        <div class="mock-input">••••••••••••</div>
+        <button class="mock-btn" type="button">登录 fnOS</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="assets-grid" id="assetsGrid"></div>
+</div>
+
+<script>
+const THEMES = [
+  {
+    id: 1,
+    slug: "deepsea-starlight",
+    title: "DeepSeek 鲸鱼娘 - 深海星穹",
+    subtitle: "深海护眼 · 蓝鲸女仆与星海浮光",
+    tag: "4K 动态 · 深色护眼"
+  },
+  {
+    id: 2,
+    slug: "cyber-terminal",
+    title: "DeepSeek 鲸鱼娘 - 赛博终端",
+    subtitle: "全息矩阵 · 深度思考神经星图",
+    tag: "4K 动态 · 赛博极客"
+  },
+  {
+    id: 3,
+    slug: "cozy-afternoon",
+    title: "DeepSeek 鲸鱼娘 - 治愈日常",
+    subtitle: "海滨暖阳 · 午后微风与虹彩泡泡",
+    tag: "4K 动态 · 清新治愈"
+  }
+];
+
+let currentIdx = 0;
+let currentMode = "desktop";
+
+function renderCards() {
+  const strip = document.getElementById("themeStrip");
+  strip.innerHTML = THEMES.map((t, idx) => `
+    <div class="theme-card ${idx === currentIdx ? "active" : ""}" onclick="selectTheme(${idx})">
+      <img class="thumb" src="themes/${t.slug}/thumbnail.webp" alt="${t.title}">
+      <div>
+        <h3>#${t.id} ${t.title.replace("DeepSeek 鲸鱼娘 - ", "")}</h3>
+        <span>${t.subtitle}</span>
+        <span class="badge-pill">${t.tag}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function updateStage() {
+  const t = THEMES[currentIdx];
+  const base = `themes/${t.slug}`;
+  const video = document.getElementById("stageVideo");
+  const src = currentMode === "login" ? `${base}/loginBg.mp4` : `${base}/wallpaper.mp4`;
+  if (!video.src.endsWith(src)) {
+    video.src = src;
+    video.play().catch(() => {});
+  }
+
+  document.getElementById("headerLogo").src = `${base}/deviceLogo.png`;
+  document.getElementById("deskDeviceLogo").src = `${base}/deviceLogo.png`;
+  document.getElementById("dockLogo").src = `${base}/deviceLogo.png`;
+  document.getElementById("deskTitle").textContent = `fnOS · ${t.title}`;
+  document.getElementById("loginLogoImg").src = `${base}/loginLogo.png`;
+  document.getElementById("dynFavicon").href = `${base}/favicon.png`;
+
+  document.getElementById("overlayDesktop").classList.toggle("hidden", currentMode !== "desktop");
+  document.getElementById("overlayLogin").classList.toggle("hidden", currentMode !== "login");
+
+  const grid = document.getElementById("assetsGrid");
+  grid.innerHTML = `
+    <div class="asset-item">
+      <div class="box"><img src="${base}/thumbnail.webp" alt="t0"></div>
+      <strong>t0 · 缩略图 (240×135)</strong>
+      <small>${base}/thumbnail.webp</small>
+    </div>
+    <div class="asset-item">
+      <div class="box"><img src="${base}/loginLogo.png" alt="t1"></div>
+      <strong>t1 · 登录 Logo (260×120)</strong>
+      <small>${base}/loginLogo.png</small>
+    </div>
+    <div class="asset-item">
+      <div class="box"><video src="${base}/loginBg.mp4" autoplay loop muted playsinline></video></div>
+      <strong>t2 · 4K 动态登录背景</strong>
+      <small>${base}/loginBg.mp4</small>
+    </div>
+    <div class="asset-item">
+      <div class="box"><img src="${base}/deviceLogo.png" alt="t3"></div>
+      <strong>t3 · 设备 Logo (128×128)</strong>
+      <small>${base}/deviceLogo.png</small>
+    </div>
+    <div class="asset-item">
+      <div class="box"><video src="${base}/wallpaper.mp4" autoplay loop muted playsinline></video></div>
+      <strong>t4 · 4K 动态桌面壁纸</strong>
+      <small>${base}/wallpaper.mp4</small>
+    </div>
+    <div class="asset-item">
+      <div class="box"><img src="${base}/favicon.png" alt="t5"></div>
+      <strong>t5 · Favicon (128×128)</strong>
+      <small>${base}/favicon.png</small>
+    </div>
+  `;
+}
+
+function selectTheme(idx) {
+  currentIdx = idx;
+  renderCards();
+  updateStage();
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMode = btn.dataset.mode;
+    updateStage();
+  });
+});
+
+renderCards();
+updateStage();
+</script>
+</body>
+</html>
