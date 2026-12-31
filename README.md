@@ -52,10 +52,10 @@
 
 - **Fndesk 远程主题库地址（推荐 · Cloudflare Workers 边缘加速，直接复制到 Fndesk 库源管理添加）**：
   ```text
-  https://red-snow-207f.1216577337.workers.dev/theme.json
+  https://deepseek-whale-fntheme.gdpicp.top/theme.json
   ```
 - **Cloudflare Workers 在线预览页**：
-  https://red-snow-207f.1216577337.workers.dev/
+  https://deepseek-whale-fntheme.gdpicp.top/
 - **备用 GitHub Pages 地址**：
   `https://4kaforever11.github.io/deepseek-whale-fntheme/theme.json`
 
