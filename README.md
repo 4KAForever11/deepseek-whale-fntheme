@@ -48,14 +48,16 @@
 
 ## 快速上手
 
-### 1. 在线预览与一键订阅（GitHub Pages）
+### 1. 在线预览与一键订阅（Cloudflare Workers / GitHub Pages）
 
-- **Fndesk 远程主题库地址（直接复制到 Fndesk 库源管理添加）**：
+- **Fndesk 远程主题库地址（推荐 · Cloudflare Workers 边缘加速，直接复制到 Fndesk 库源管理添加）**：
   ```text
-  https://4KAForever11.github.io/deepseek-whale-fntheme/theme.json
+  https://red-snow-207f.1216577337.workers.dev/theme.json
   ```
-- **在线交互预览页**：
-  https://4KAForever11.github.io/deepseek-whale-fntheme/
+- **Cloudflare Workers 在线预览页**：
+  https://red-snow-207f.1216577337.workers.dev/
+- **备用 GitHub Pages 地址**：
+  `https://4kaforever11.github.io/deepseek-whale-fntheme/theme.json`
 
 本地也可以直接用浏览器打开根目录的 `preview.html`（或 `index.html`）预览 3 套主题的 **飞牛桌面效果**、**登录页效果**、**纯净 4K 动态视频** 以及全部 `t0`~`t5` 透明素材。
 
